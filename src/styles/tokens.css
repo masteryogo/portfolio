@@ -1,0 +1,60 @@
+:root {
+  /* Core Optical Metrology Palette (6 calibrated tokens + subtle functional tints) */
+  --surface-mineral: #eef2f6;
+  --surface-plate: #f8fafc;
+  --surface-recessed: #e4eaf1;
+
+  --rule-primary: #cbd5e1;
+  --rule-strong: #94a3b8;
+  --rule-subtle: #dde4ed;
+
+  --ink-primary: #141c24;
+  --ink-secondary: #334155;
+  --ink-muted: #526277;
+
+  --signal-teal: #0f766e;
+  --signal-teal-tint: #f0fdfa;
+  --signal-teal-border: #99f6e4;
+
+  --optical-blue: #1d4ed8;
+  --optical-blue-tint: #eff6ff;
+  --optical-blue-border: #bfdbfe;
+
+  --caution-amber: #b45309;
+  --caution-amber-tint: #fffbeb;
+  --caution-amber-border: #fde68a;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type Scale (Elements of Typographic Style modular scale) */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 1.875rem;    /* 30px */
+  --text-3xl: clamp(1.85rem, 3.1vw, 2.5rem); /* 30px–40px */
+
+  /* Measure & Rhythm */
+  --measure-reading: 65ch;
+  --measure-summary: 58ch;
+  --container-max: 68.5rem; /* 1096px */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Geometry */
+  --radius-plate: 2px;
+}

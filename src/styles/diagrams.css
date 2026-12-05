@@ -1,0 +1,39 @@
+/* Case Study Figure Plate */
+.case-figure {
+  margin-block: var(--space-6);
+  background-color: var(--surface-plate);
+  border: 1px solid var(--rule-primary);
+  border-radius: var(--radius-plate);
+}
+
+.case-figure-canvas {
+  width: 100%;
+  overflow-x: auto;
+  padding: var(--space-5);
+}
+
+.case-figure-svg {
+  display: block;
+  width: 100%;
+  min-width: 580px;
+  height: auto;
+}
+
+.case-figure-strip {
+  padding: var(--space-2) var(--space-5);
+  border-top: 1px solid var(--rule-subtle);
+  background-color: var(--surface-plate);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.case-figure-caption {
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--rule-subtle);
+  background-color: var(--surface-mineral);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
