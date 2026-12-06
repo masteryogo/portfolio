@@ -10,7 +10,7 @@ import { NotePage } from './pages/NotePage';
 export const App: React.FC = () => {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />

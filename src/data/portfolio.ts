@@ -30,6 +30,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       contactBody:
         'Open to applied research collaborations, M.Sc. research laboratories, and computer vision or ML engineering roles in deep-tech teams.',
       specRailHeading: 'Protocol specification',
+      tocHeading: 'Contents',
+      figuresHeading: 'Experimental figures',
+      citeHeading: 'How to cite (BibTeX)',
+      copyBibtex: 'Copy BibTeX',
+      copiedBibtex: 'BibTeX copied',
+      toggleBibtex: 'BibTeX',
+      openFullRes: 'Open full-resolution figure',
       readReport: 'Read technical report',
       readNote: 'Read note',
       notFoundTitle: 'Entry not found',
@@ -43,11 +50,15 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       email: 'matosjoaopedro.jp@gmail.com',
       githubUrl: 'https://github.com/masteryogo',
       linkedinUrl: 'https://www.linkedin.com/in/joao-pydro-matos/',
+      // Fill as soon as profiles are created — UI renders them automatically when non-empty
+      scholarUrl: '',
+      orcidUrl: '',
+      lattesUrl: '',
       cvPath: '/cv',
       heroHeadline:
-        'Machine learning and computer vision engineered from data integrity to production inference.',
+        "Hi, I'm João Pedro — I research and build machine learning and computer vision systems.",
       heroBody:
-        'I build computer vision, deep learning, and inference systems end to end — implementing architectures from scratch in PyTorch, benchmarking against classical baselines under leakage-free splits, and shipping calibrated models to cloud APIs and edge runtimes.',
+        'My main interests sit between applied research and production engineering: implementing architectures from scratch in PyTorch, benchmarking them against classical baselines under leakage-free splits, and shipping calibrated models to cloud APIs and edge runtimes.',
     },
     cases: [
       {
@@ -214,6 +225,31 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           footnote:
             'Note the accuracy trap: ResNet18_Standard achieves the highest overall accuracy (81.25%) while missing 133 of 223 test melanomas.',
         },
+        figures: [
+          {
+            src: '/figures/dermamnist/fig5_matrizes_confusao.png',
+            alt: 'Row-normalized confusion matrices comparing Classic LightGBM, Standard ResNet-18, and Weighted Augmented ResNet-18 across 7 dermoscopic lesion classes',
+            title: 'Row-normalized confusion matrices (per-class recall on frozen test split, n = 2,005)',
+            caption:
+              'Standard ResNet-18 misclassifies 47% of melanomas (mel) as benign nevi (nv). Smoothed class weighting and hue-preserving augmentation cut mel → nv confusion to 6% while lifting melanoma recall from 0.40 to 0.76, dermatofibroma (df) from 0.35 to 0.74, and vascular lesions (vasc) from 0.72 to 0.86.',
+          },
+          {
+            src: '/figures/dermamnist/fig7_analise_erros_visuais.png',
+            alt: 'Qualitative failure-mode inspection of 10 misclassified 64x64 dermoscopy thumbnails with softmax probabilities',
+            title: 'Qualitative failure-mode audit on 64×64 thumbnails (ResNet18_Weighted_Aug)',
+            caption:
+              'Top row: residual melanoma false negatives driven by hemorrhagic crusts mimicking vascular lesions (p(vasc)=0.98), low-contrast hypopigmented borders, and hair occlusion at 64×64 spatial resolution. Bottom row: high-confidence cross-class confusions across visually overlapping keratosis and basal-cell lesions.',
+          },
+        ],
+        bibtex: `@software{matos2026dermamnist,
+  author       = {Matos, Jo{\\~a}o Pedro and Soares, Helton and Magalh{\\~a}es, Jo{\\~a}o Guilherme and Alves, Izaque and Lima, Melchisedek and Henrique, Thalys},
+  title        = {Classifica{\\c{c}}{\\~a}o de Les{\\~o}es Dermatosc{\\'o}picas em Baixa Resolu{\\c{c}}{\\~a}o sob Forte Desbalanceamento: Baselines Cl{\\'a}ssicos versus ResNet-18 no DermaMNIST},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  organization = {UNINOVAFAPI},
+  url          = {https://github.com/masteryogo/pesquisa-ia-dermatoscopia}
+}`,
         sections: [
           {
             heading: 'Research question and the global accuracy trap',
@@ -390,6 +426,15 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             external: true,
           },
         ],
+        bibtex: `@software{matos2026dermamnist,
+  author       = {Matos, Jo{\\~a}o Pedro and Soares, Helton and Magalh{\\~a}es, Jo{\\~a}o Guilherme and Alves, Izaque and Lima, Melchisedek and Henrique, Thalys},
+  title        = {Classifica{\\c{c}}{\\~a}o de Les{\\~o}es Dermatosc{\\'o}picas em Baixa Resolu{\\c{c}}{\\~a}o sob Forte Desbalanceamento: Baselines Cl{\\'a}ssicos versus ResNet-18 no DermaMNIST},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  organization = {UNINOVAFAPI},
+  url          = {https://github.com/masteryogo/pesquisa-ia-dermatoscopia}
+}`,
       },
       {
         slug: 'video-timing-and-label-drift',
@@ -402,6 +447,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           'Why auditing container metadata and contact-sensor resampling cut MAE from 3.76 to 1.77 bpm before changing a single model weight.',
         readRoute: '/notes/video-timing-and-label-drift',
         links: [],
+        bibtex: `@misc{matos2026videodrift,
+  author       = {Matos, Jo{\\~a}o Pedro de Oliveira},
+  title        = {Fractional Frame Rates (35.138 fps), Irregular Reference Clocks, and Silent Label Drift in Physiological Video},
+  year         = {2026},
+  howpublished = {Technical Note},
+  url          = {https://masteryogo.github.io/portfolio/notes/video-timing-and-label-drift}
+}`,
         fullNote: {
           readingTime: '4 min read',
           abstract:
@@ -447,6 +499,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           'Why leave-one-subject-out (LOSO) stress splits erase optimistic frame-level gains, and why reporting inseparability is an engineering asset.',
         readRoute: '/notes/when-classical-matches-deep',
         links: [],
+        bibtex: `@misc{matos2026losoties,
+  author       = {Matos, Jo{\\~a}o Pedro de Oliveira},
+  title        = {Reporting Statistical Ties: When a From-Scratch CNN Lands Within 0.8 bpm of a Classical Baseline on LOSO},
+  year         = {2026},
+  howpublished = {Technical Note},
+  url          = {https://masteryogo.github.io/portfolio/notes/when-classical-matches-deep}
+}`,
         fullNote: {
           readingTime: '4 min read',
           abstract:
@@ -620,6 +679,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       contactBody:
         'Aberto a colaborações em pesquisa aplicada, laboratórios de mestrado/P&D e posições de engenharia em Visão Computacional e Machine Learning.',
       specRailHeading: 'Especificação do protocolo',
+      tocHeading: 'Sumário',
+      figuresHeading: 'Figuras experimentais',
+      citeHeading: 'Como citar (BibTeX)',
+      copyBibtex: 'Copiar BibTeX',
+      copiedBibtex: 'BibTeX copiado',
+      toggleBibtex: 'BibTeX',
+      openFullRes: 'Abrir figura em resolução original',
       readReport: 'Ler relatório técnico',
       readNote: 'Ler nota técnica',
       notFoundTitle: 'Registro não encontrado',
@@ -633,11 +699,14 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       email: 'matosjoaopedro.jp@gmail.com',
       githubUrl: 'https://github.com/masteryogo',
       linkedinUrl: 'https://www.linkedin.com/in/joao-pydro-matos/',
+      scholarUrl: '',
+      orcidUrl: '',
+      lattesUrl: '',
       cvPath: '/cv',
       heroHeadline:
-        'Machine learning e visão computacional da integridade do dado à inferência em produção.',
+        'Olá, sou o João Pedro — pesquiso e construo sistemas de machine learning e visão computacional.',
       heroBody:
-        'Construo sistemas de visão computacional, deep learning e inferência ponta a ponta — implementando arquiteturas do zero em PyTorch, confrontando modelos neurais com baselines clássicos em splits sem vazamento e levando modelos calibrados para APIs e borda.',
+        'Meus interesses ficam entre pesquisa aplicada e engenharia de produção: implementar arquiteturas do zero em PyTorch, confrontá-las com baselines clássicos em splits sem vazamento e levar modelos calibrados para APIs e dispositivos de borda.',
     },
     cases: [
       {
@@ -804,6 +873,31 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           footnote:
             'Armadilha da acurácia global: a ResNet18_Standard obtém a maior acurácia (81,25%), mas deixa passar 133 dos 223 melanomas do teste.',
         },
+        figures: [
+          {
+            src: '/figures/dermamnist/fig5_matrizes_confusao.png',
+            alt: 'Matrizes de confusão normalizadas por linha comparando LightGBM Clássico, ResNet-18 Padrão e ResNet-18 Ponderada + Augmentation nas 7 classes dermatoscópicas',
+            title: 'Matrizes de confusão normalizadas por linha (recall por classe no teste congelado, n = 2.005)',
+            caption:
+              'A ResNet-18 padrão confunde 47% dos melanomas (mel) com nevos benignos (nv). Com ponderação suavizada e augmentation sem jitter de matiz (hue = 0), o erro crítico mel → nv cai para 6%, elevando o recall de melanoma de 0,40 para 0,76, dermatofibroma (df) de 0,35 para 0,74 e lesões vasculares (vasc) de 0,72 para 0,86.',
+          },
+          {
+            src: '/figures/dermamnist/fig7_analise_erros_visuais.png',
+            alt: 'Inspeção qualitativa de modos de falha em 10 lesões dermatoscópicas 64x64 classificadas incorretamente com probabilidades preditas',
+            title: 'Auditoria visual de modos de falha em imagens 64×64 (ResNet18_Weighted_Aug)',
+            caption:
+              'Linha superior: falsos negativos residuais de melanoma causados por crostas hemorrágicas mimetizando lesão vascular (p(vasc)=0,98), bordas hipopigmentadas de baixo contraste e oclusão por pelos em 64×64 pixels. Linha inferior: confusões de alta confiança entre ceratoses e carcinomas basocelulares morfologicamente sobrepostos.',
+          },
+        ],
+        bibtex: `@software{matos2026dermamnist,
+  author       = {Matos, Jo{\\~a}o Pedro and Soares, Helton and Magalh{\\~a}es, Jo{\\~a}o Guilherme and Alves, Izaque and Lima, Melchisedek and Henrique, Thalys},
+  title        = {Classifica{\\c{c}}{\\~a}o de Les{\\~o}es Dermatosc{\\'o}picas em Baixa Resolu{\\c{c}}{\\~a}o sob Forte Desbalanceamento: Baselines Cl{\\'a}ssicos versus ResNet-18 no DermaMNIST},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  organization = {UNINOVAFAPI},
+  url          = {https://github.com/masteryogo/pesquisa-ia-dermatoscopia}
+}`,
         sections: [
           {
             heading: 'Pergunta de pesquisa e a armadilha da acurácia global',
@@ -980,6 +1074,15 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             external: true,
           },
         ],
+        bibtex: `@software{matos2026dermamnist,
+  author       = {Matos, Jo{\\~a}o Pedro and Soares, Helton and Magalh{\\~a}es, Jo{\\~a}o Guilherme and Alves, Izaque and Lima, Melchisedek and Henrique, Thalys},
+  title        = {Classifica{\\c{c}}{\\~a}o de Les{\\~o}es Dermatosc{\\'o}picas em Baixa Resolu{\\c{c}}{\\~a}o sob Forte Desbalanceamento: Baselines Cl{\\'a}ssicos versus ResNet-18 no DermaMNIST},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  organization = {UNINOVAFAPI},
+  url          = {https://github.com/masteryogo/pesquisa-ia-dermatoscopia}
+}`,
       },
       {
         slug: 'video-timing-and-label-drift',
@@ -992,6 +1095,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           'Como auditar metadados de container e reamostragem do oxímetro derrubou o MAE de 3,76 para 1,77 bpm antes de alterar qualquer peso de modelo.',
         readRoute: '/notes/video-timing-and-label-drift',
         links: [],
+        bibtex: `@misc{matos2026videodrift,
+  author       = {Matos, Jo{\\~a}o Pedro de Oliveira},
+  title        = {Taxas de Quadros Fracion{\\'a}rias (35,138 fps), Rel{\\'o}gios de Refer{\\^e}ncia Irregulares e Deriva Silenciosa de R{\\'o}tulos em V{\\'i}deo Fisiol{\\'o}gico},
+  year         = {2026},
+  howpublished = {Technical Note},
+  url          = {https://masteryogo.github.io/portfolio/notes/video-timing-and-label-drift}
+}`,
         fullNote: {
           readingTime: '4 min de leitura',
           abstract:
@@ -1037,6 +1147,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           'Por que splits Leave-One-Subject-Out (LOSO) sob estresse eliminam ganhos ilusórios de splits por janela, e por que reportar inseparabilidade fortalece decisões de engenharia.',
         readRoute: '/notes/when-classical-matches-deep',
         links: [],
+        bibtex: `@misc{matos2026losoties,
+  author       = {Matos, Jo{\\~a}o Pedro de Oliveira},
+  title        = {Reportando Empates Estat{\\'i}sticos: Quando uma CNN Treinada do Zero Fica a 0,8 bpm do Baseline Cl{\\'a}ssico em LOSO},
+  year         = {2026},
+  howpublished = {Technical Note},
+  url          = {https://masteryogo.github.io/portfolio/notes/when-classical-matches-deep}
+}`,
         fullNote: {
           readingTime: '4 min de leitura',
           abstract:

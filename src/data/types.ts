@@ -29,6 +29,13 @@ export interface EquationBlock {
   explanation: string;
 }
 
+export interface ResearchFigure {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+}
+
 export interface CaseSection {
   heading: string;
   paragraphs: string[];
@@ -50,6 +57,8 @@ export interface CaseStudy {
   specs: SpecItem[];
   links: ExternalLink[];
   ablationTable?: AblationTable;
+  figures?: ResearchFigure[];
+  bibtex?: string;
   sections: CaseSection[];
 }
 
@@ -62,6 +71,7 @@ export interface PublicationAndNote {
   summary: string;
   readRoute?: string;
   links: ExternalLink[];
+  bibtex?: string;
   fullNote?: {
     readingTime: string;
     abstract: string;
@@ -116,6 +126,13 @@ export interface PortfolioContent {
     contactHeading: string;
     contactBody: string;
     specRailHeading: string;
+    tocHeading: string;
+    figuresHeading: string;
+    citeHeading: string;
+    copyBibtex: string;
+    copiedBibtex: string;
+    toggleBibtex: string;
+    openFullRes: string;
     readReport: string;
     readNote: string;
     notFoundTitle: string;
@@ -129,6 +146,9 @@ export interface PortfolioContent {
     email: string;
     githubUrl: string;
     linkedinUrl: string;
+    scholarUrl?: string;
+    orcidUrl?: string;
+    lattesUrl?: string;
     cvPath: string;
     heroHeadline: string;
     heroBody: string;

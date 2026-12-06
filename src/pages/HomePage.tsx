@@ -6,6 +6,8 @@ import '../styles/home.css';
 export const HomePage: React.FC = () => {
   const { content } = useLanguage();
   const [copiedHeroEmail, setCopiedHeroEmail] = useState(false);
+  const [openBibtexSlug, setOpenBibtexSlug] = useState<string | null>(null);
+  const [copiedBibtexSlug, setCopiedBibtexSlug] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = `${content.profile.name} — ${content.profile.roleLine}`;
@@ -18,6 +20,16 @@ export const HomePage: React.FC = () => {
       window.setTimeout(() => setCopiedHeroEmail(false), 2200);
     } catch {
       window.location.href = `mailto:${content.profile.email}`;
+    }
+  };
+
+  const handleCopyBibtex = async (slug: string, bibtex: string) => {
+    try {
+      await navigator.clipboard.writeText(bibtex);
+      setCopiedBibtexSlug(slug);
+      window.setTimeout(() => setCopiedBibtexSlug(null), 2200);
+    } catch {
+      // Ignore clipboard failure
     }
   };
 
@@ -58,6 +70,36 @@ export const HomePage: React.FC = () => {
             >
               LinkedIn
             </a>
+            {content.profile.scholarUrl && (
+              <a
+                href={content.profile.scholarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="home-action-link"
+              >
+                Google Scholar
+              </a>
+            )}
+            {content.profile.orcidUrl && (
+              <a
+                href={content.profile.orcidUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="home-action-link"
+              >
+                ORCID
+              </a>
+            )}
+            {content.profile.lattesUrl && (
+              <a
+                href={content.profile.lattesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="home-action-link"
+              >
+                Lattes
+              </a>
+            )}
             <button type="button" onClick={handleHeroCopy} className="home-action-link mono">
               {copiedHeroEmail ? content.ui.copiedEmail : content.ui.copyEmail}
             </button>
@@ -99,6 +141,25 @@ export const HomePage: React.FC = () => {
                   <Link to={`/cases/${study.slug}`} className="case-read-trigger">
                     {content.ui.readReport}
                   </Link>
+                  {study.links
+                    .filter((lnk) => !lnk.href.startsWith('mailto:'))
+                    .map((lnk) =>
+                      lnk.external ? (
+                        <a
+                          key={lnk.href}
+                          href={lnk.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="case-secondary-link mono"
+                        >
+                          {lnk.label}
+                        </a>
+                      ) : (
+                        <Link key={lnk.href} to={lnk.href} className="case-secondary-link mono">
+                          {lnk.label}
+                        </Link>
+                      )
+                    )}
                 </div>
               </div>
 
@@ -167,7 +228,41 @@ export const HomePage: React.FC = () => {
                       </Link>
                     )
                   )}
+                  {item.bibtex && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenBibtexSlug((prev) => (prev === item.slug ? null : item.slug))
+                      }
+                      aria-expanded={openBibtexSlug === item.slug}
+                      className="writing-link-item writing-bibtex-toggle"
+                    >
+                      {content.ui.toggleBibtex}
+                    </button>
+                  )}
                 </div>
+
+                {item.bibtex && openBibtexSlug === item.slug && (
+                  <div className="inline-bibtex-drawer">
+                    <div className="inline-bibtex-bar">
+                      <span className="mono">{content.ui.citeHeading}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyBibtex(item.slug, item.bibtex!)}
+                        className={`inline-bibtex-copy mono ${
+                          copiedBibtexSlug === item.slug ? 'is-copied' : ''
+                        }`}
+                      >
+                        {copiedBibtexSlug === item.slug
+                          ? content.ui.copiedBibtex
+                          : content.ui.copyBibtex}
+                      </button>
+                    </div>
+                    <pre className="inline-bibtex-pre mono">
+                      <code>{item.bibtex}</code>
+                    </pre>
+                  </div>
+                )}
               </div>
             </article>
           ))}

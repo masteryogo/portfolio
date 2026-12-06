@@ -121,9 +121,42 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               >
                 LinkedIn
               </a>
+              {content.profile.scholarUrl && (
+                <a
+                  href={content.profile.scholarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-ext-link"
+                >
+                  Google Scholar
+                </a>
+              )}
+              {content.profile.orcidUrl && (
+                <a
+                  href={content.profile.orcidUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-ext-link"
+                >
+                  ORCID
+                </a>
+              )}
+              {content.profile.lattesUrl && (
+                <a
+                  href={content.profile.lattesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-ext-link"
+                >
+                  Lattes
+                </a>
+              )}
               <Link to={content.profile.cvPath} className="contact-ext-link">
                 {content.ui.downloadCv}
               </Link>
+              <a href={`${import.meta.env.BASE_URL}llms.txt`} className="contact-ext-link mono">
+                llms.txt
+              </a>
               <span className="contact-location mono">{content.profile.location}</span>
             </div>
           </div>

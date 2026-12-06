@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CitationBlock } from '../components/CitationBlock';
 import { MathFormula } from '../components/MathFormula';
 import { useLanguage } from '../context/LanguageContext';
 import '../styles/article.css';
@@ -55,11 +56,31 @@ export const NotePage: React.FC = () => {
         <div className="note-abstract-plate">
           <p>{noteEntry.fullNote.abstract}</p>
         </div>
+
+        <nav className="note-toc-plate" aria-label={content.ui.tocHeading}>
+          <span className="note-toc-title mono">{content.ui.tocHeading}</span>
+          <ul className="note-toc-list">
+            {noteEntry.fullNote.sections.map((sec, idx) => (
+              <li key={sec.heading}>
+                <a href={`#note-sec-${idx}`} className="note-toc-link">
+                  {sec.heading}
+                </a>
+              </li>
+            ))}
+            {noteEntry.bibtex && (
+              <li>
+                <a href="#citation" className="note-toc-link mono">
+                  {content.ui.citeHeading}
+                </a>
+              </li>
+            )}
+          </ul>
+        </nav>
       </header>
 
       <div className="note-reading-column">
-        {noteEntry.fullNote.sections.map((sec) => (
-          <section key={sec.heading} className="report-section">
+        {noteEntry.fullNote.sections.map((sec, idx) => (
+          <section key={sec.heading} id={`note-sec-${idx}`} className="report-section">
             <h2 className="report-section-heading">{sec.heading}</h2>
             {sec.paragraphs.map((p) => (
               <p key={p.slice(0, 32)} className="report-paragraph">
@@ -76,6 +97,8 @@ export const NotePage: React.FC = () => {
             {sec.equation && <MathFormula equation={sec.equation} />}
           </section>
         ))}
+
+        {noteEntry.bibtex && <CitationBlock bibtex={noteEntry.bibtex} />}
       </div>
     </article>
   );

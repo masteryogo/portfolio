@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CitationBlock } from '../components/CitationBlock';
 import { CaseDiagram } from '../components/diagrams/CaseDiagrams';
 import { MathFormula } from '../components/MathFormula';
 import { useLanguage } from '../context/LanguageContext';
@@ -106,8 +107,8 @@ export const CaseStudyPage: React.FC = () => {
             </figure>
           )}
 
-          {study.sections.map((sec) => (
-            <section key={sec.heading} className="report-section">
+          {study.sections.map((sec, idx) => (
+            <section key={sec.heading} id={`sec-${idx}`} className="report-section">
               <h2 className="report-section-heading">{sec.heading}</h2>
               {sec.paragraphs.map((p) => (
                 <p key={p.slice(0, 32)} className="report-paragraph">
@@ -124,6 +125,45 @@ export const CaseStudyPage: React.FC = () => {
               {sec.equation && <MathFormula equation={sec.equation} />}
             </section>
           ))}
+
+          {study.figures && study.figures.length > 0 && (
+            <section id="figures" className="report-section research-figures-block">
+              <h2 className="report-section-heading">{content.ui.figuresHeading}</h2>
+              <div className="research-figures-stack">
+                {study.figures.map((fig) => {
+                  const figUrl = fig.src.startsWith('/')
+                    ? `${import.meta.env.BASE_URL}${fig.src.slice(1)}`
+                    : fig.src;
+                  return (
+                    <figure key={fig.src} className="research-figure-plate">
+                      <div className="research-figure-header">
+                        <span className="research-figure-title">{fig.title}</span>
+                        <a
+                          href={figUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="research-figure-zoom mono"
+                        >
+                          {content.ui.openFullRes}
+                        </a>
+                      </div>
+                      <div className="research-figure-img-wrap">
+                        <img
+                          src={figUrl}
+                          alt={fig.alt}
+                          loading="lazy"
+                          className="research-figure-img"
+                        />
+                      </div>
+                      <figcaption className="research-figure-caption">{fig.caption}</figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {study.bibtex && <CitationBlock bibtex={study.bibtex} />}
         </div>
 
         <aside className="report-rail">
@@ -137,6 +177,33 @@ export const CaseStudyPage: React.FC = () => {
                 </div>
               ))}
             </dl>
+
+            <div className="spec-toc">
+              <h3 className="spec-toc-heading mono">{content.ui.tocHeading}</h3>
+              <ul className="spec-toc-list">
+                {study.sections.map((sec, idx) => (
+                  <li key={sec.heading}>
+                    <a href={`#sec-${idx}`} className="spec-toc-link">
+                      {sec.heading}
+                    </a>
+                  </li>
+                ))}
+                {study.figures && study.figures.length > 0 && (
+                  <li>
+                    <a href="#figures" className="spec-toc-link">
+                      {content.ui.figuresHeading}
+                    </a>
+                  </li>
+                )}
+                {study.bibtex && (
+                  <li>
+                    <a href="#citation" className="spec-toc-link mono">
+                      BibTeX
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
 
             {study.links.length > 0 && (
               <div className="spec-links">

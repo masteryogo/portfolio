@@ -42,6 +42,33 @@ export const CvPage: React.FC = () => {
                 linkedin.com/in/joao-pydro-matos
               </a>
             </div>
+            {(content.profile.scholarUrl ||
+              content.profile.orcidUrl ||
+              content.profile.lattesUrl) && (
+              <div>
+                {[
+                  content.profile.scholarUrl && {
+                    label: 'Google Scholar',
+                    href: content.profile.scholarUrl,
+                  },
+                  content.profile.orcidUrl && { label: 'ORCID', href: content.profile.orcidUrl },
+                  content.profile.lattesUrl && { label: 'Lattes', href: content.profile.lattesUrl },
+                ]
+                  .filter(Boolean)
+                  .map((item, i) => (
+                    <React.Fragment key={(item as { label: string; href: string }).href}>
+                      {i > 0 && ' · '}
+                      <a
+                        href={(item as { label: string; href: string }).href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {(item as { label: string; href: string }).label}
+                      </a>
+                    </React.Fragment>
+                  ))}
+              </div>
+            )}
           </div>
         </header>
 
