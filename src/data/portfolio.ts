@@ -287,59 +287,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           },
         ],
       },
-      {
-        slug: 'aktis-gaze-communication',
-        diagramId: 'aktis',
-        title: 'Commodity-webcam gaze communication for ALS and stroke patients',
-        shortTitle: 'Assistive webcam gaze tracking',
-        domain: 'Edge computer vision · Assistive optics & HCI',
-        accessLabel: 'Founder & CV Engineer · Active R&D',
-        period: '2025 – Present',
-        protocolSummary: 'Low-end laptop CPU (ONNX) · 500–700 mm optical geometry',
-        headlineMetric: 'Zero IR hardware · 1.0°–1.5° angular targets',
-        summary:
-          'Real-time eye-gaze communication running on standard laptop webcams without specialized infrared illuminators — co-designing YOLOv8-nano ONNX edge inference, temporal gaze smoothing, and low-luminance angular UI geometry.',
-        specs: [
-          { label: 'Role', value: 'Founder & Computer Vision Engineer' },
-          { label: 'Sensor constraint', value: 'Standard RGB webcam (no IR)' },
-          { label: 'Inference engine', value: 'YOLOv8-nano → ONNX Runtime', mono: true },
-          { label: 'Viewing envelope', value: '500–700 mm distance', mono: true },
-          { label: 'Target subtense', value: '1.0°–1.5° visual angle', mono: true },
-          { label: 'Selection model', value: 'Temporal smoothing + dwell gate' },
-        ],
-        links: [
-          { label: 'Contact for clinical / research demo', href: 'mailto:matosjoaopedro.jp@gmail.com', external: true },
-        ],
-        sections: [
-          {
-            heading: 'Hardware accessibility barrier in augmentative communication',
-            paragraphs: [
-              'Commercial eye-tracking communication boards for patients with amyotrophic lateral sclerosis (ALS) or brainstem stroke rely on dedicated near-infrared (NIR) corneal-reflection bars that remain prohibitively expensive across Latin America. Commodity laptop webcams are ubiquitous, yet suffer from low spatial resolution on the iris, variable room illumination, and CPU-only budgets on entry-level consumer hardware.',
-              'Aktis treats camera physics, edge inference latency, and user-interface radiometry as one coupled optical system rather than separate model and frontend tasks.',
-            ],
-          },
-          {
-            heading: 'Edge detection and temporal gaze regression stack',
-            paragraphs: [
-              'A lightweight YOLOv8-nano face and periocular detector is exported to ONNX Runtime for deterministic low-latency execution on CPU-bound laptops without discrete GPUs. Refined eye-region landmarks feed a calibrated gaze regressor coupled with temporal low-pass filtering to suppress landmark micro-jitter during fixation.',
-              'Intentional key selection uses adaptive dwell-time gating so involuntary saccades do not trigger spurious character emissions while preserving typing throughput.',
-            ],
-          },
-          {
-            heading: 'Interface specified from optical and radiometric constraints',
-            paragraphs: [
-              'In monocular RGB gaze estimation without corneal glints, interface aesthetics directly alter sensor signal-to-noise ratio. A bright white UI washes out the user’s face with screen glare, causing webcam auto-exposure to clip scleral-iris contrast whenever the patient shifts gaze across the monitor.',
-              'Accordingly, every interactive surface in Aktis uses a calibrated low-luminance dark palette to stabilize camera exposure, and target hitboxes are sized strictly from angular resolution limits — subtending 1.0° to 1.5° of visual angle at a 500–700 mm seating distance rather than arbitrary pixel dimensions.',
-            ],
-            equation: {
-              label: 'Physical target width from angular resolution budget',
-              latex: 'W_{\\text{min}}(d, \\theta) = 2 d \\tan\\!\\left(\\frac{\\theta}{2}\\right) \\;\\xrightarrow{d=600\\text{ mm},\\; \\theta=1.25^\\circ}\\; 13.1\\text{ mm}',
-              explanation:
-                'Sizing targets in degrees of visual subtense bounds false activations to the measured angular dispersion of webcam gaze regression.',
-            },
-          },
-        ],
-      },
     ],
     writing: [
       {
@@ -536,18 +483,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         ],
       },
       {
-        role: 'Founder & Computer Vision Engineer',
-        organization: 'Aktis (Assistive Vision Project)',
-        location: 'Teresina, Brazil',
-        period: '2025 – Present',
-        summary:
-          'Developing commodity-webcam eye-gaze communication for ALS and stroke patients without infrared hardware.',
-        highlights: [
-          'Exported YOLOv8-nano periocular detection to ONNX Runtime with landmark gaze regression and dwell selection for low-end laptops.',
-          'Specified angular UI target geometry (1.0°–1.5° at 500–700 mm) and low-luminance palettes to preserve facial camera exposure.',
-        ],
-      },
-      {
         role: 'Software Engineer',
         organization: 'Soma Mais',
         location: 'Teresina, Brazil',
@@ -580,7 +515,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         summary:
           'Local OpenAI-compatible inference daemon and hybrid cloud/edge router for 4–8 GB RAM hosts. Profiles physical RAM, AVX2/AVX-512, and GPU/iGPU headroom to select safe GGUF weights, bound context windows, and quantize KV caches (Q8_0/Q4_0) before swap occurs, with PyTorch-free SQLite FTS5 RAG.',
         stack: 'Python · FastAPI · llama.cpp (GGUF / KV quantization) · SQLite FTS5',
-        links: [{ label: 'GitHub', href: 'https://github.com/masteryogo', external: true }],
+        links: [{ label: 'GitHub', href: 'https://github.com/masteryogo/pocketllm', external: true }],
       },
     ],
   },
@@ -870,59 +805,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           },
         ],
       },
-      {
-        slug: 'aktis-gaze-communication',
-        diagramId: 'aktis',
-        title: 'Comunicação controlada pelo olhar em webcam comum para pacientes com ELA e AVC',
-        shortTitle: 'Rastreio ocular assistivo em webcam',
-        domain: 'Visão em borda (Edge CV) · Óptica assistiva & IHC',
-        accessLabel: 'Fundador & Eng. de Visão · P&D ativo',
-        period: '2025 – Presente',
-        protocolSummary: 'CPU de entrada (ONNX) · Geometria óptica 500–700 mm',
-        headlineMetric: 'Zero hardware infravermelho · Alvos de 1,0°–1,5°',
-        summary:
-          'Rastreamento ocular em tempo real operando em webcams comuns sem iluminadores infravermelhos — integrando detecção YOLOv8-nano em ONNX Runtime, suavização temporal e interface dimensionada por ângulo visual e baixa luminância.',
-        specs: [
-          { label: 'Papel', value: 'Fundador & Engenheiro de Visão Computacional' },
-          { label: 'Restrição óptica', value: 'Webcam RGB comum (sem IV)' },
-          { label: 'Motor de inferência', value: 'YOLOv8-nano → ONNX Runtime', mono: true },
-          { label: 'Distância nominal', value: '500–700 mm da tela', mono: true },
-          { label: 'Tamanho angular', value: '1,0°–1,5° de ângulo visual', mono: true },
-          { label: 'Acionamento', value: 'Filtro temporal + seleção por dwell' },
-        ],
-        links: [
-          { label: 'Contato para demonstração técnica / clínica', href: 'mailto:matosjoaopedro.jp@gmail.com', external: true },
-        ],
-        sections: [
-          {
-            heading: 'Barreira de hardware na comunicação alternativa e aumentativa (CAA)',
-            paragraphs: [
-              'Sistemas comerciais de comunicação pelo olhar para pessoas com esclerose lateral amiotrófica (ELA) ou sequelas severas de AVC dependem de barras dedicadas de luz infravermelha próxima (NIR) de custo proibitivo no Brasil. Webcams integradas a notebooks populares são acessíveis, mas impõem baixa resolução na região periocular, iluminação doméstica variável e orçamento estrito de CPU.',
-              'O Aktis trata óptica de captura, inferência em borda e radiometria da interface como um único sistema físico acoplado.',
-            ],
-          },
-          {
-            heading: 'Pilha de detecção em borda e regressão temporal do olhar',
-            paragraphs: [
-              'Um detector facial e ocular YOLOv8-nano é exportado para ONNX Runtime garantindo execução determinística em notebooks de entrada sem GPU dedicada. Os landmarks oculares alimentam um regressor geométrico de olhar combinado a filtragem passa-baixa temporal para conter micro-oscilações durante a fixação.',
-              'A confirmação de teclas utiliza seleção por tempo de permanência (dwell-time) calibrada para evitar disparos acidentais durante sacadas oculares rápidas.',
-            ],
-          },
-          {
-            heading: 'Interface especificada por restrições ópticas medidas, não gosto subjetivo',
-            paragraphs: [
-              'Em estimação monocular RGB sem reflexo corneano infravermelho, a cor da tela afeta diretamente a relação sinal-ruído da câmera: interfaces claras lavam o rosto do paciente em luz difusa, forçando a autoexposição da webcam a comprimir o contraste entre esclera e íris.',
-              'Por isso, o Aktis adota uma paleta de baixa luminância medida para não degradar a captura facial e dimensiona todos os alvos interativos por subtensão angular — entre 1,0° e 1,5° de ângulo visual a 500–700 mm de distância — compatibilizando a interface à dispersão angular real do regressor.',
-            ],
-            equation: {
-              label: 'Largura física mínima do alvo a partir da resolução angular',
-              latex: 'W_{\\text{min}}(d, \\theta) = 2 d \\tan\\!\\left(\\frac{\\theta}{2}\\right) \\;\\xrightarrow{d=600\\text{ mm},\\; \\theta=1{,}25^\\circ}\\; 13{,}1\\text{ mm}',
-              explanation:
-                'Especificar alvos em graus visuais amarra a ergonomia de seleção diretamente ao erro angular medido da webcam.',
-            },
-          },
-        ],
-      },
     ],
     writing: [
       {
@@ -1119,18 +1001,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         ],
       },
       {
-        role: 'Fundador & Engenheiro de Visão Computacional',
-        organization: 'Aktis (Projeto de Tecnologia Assistiva)',
-        location: 'Teresina, Brasil',
-        period: '2025 – Presente',
-        summary:
-          'Desenvolvimento de comunicação controlada pelo olhar em webcam comum para pacientes com ELA e AVC, sem hardware infravermelho.',
-        highlights: [
-          'Exportação de detector periocular YOLOv8-nano para ONNX Runtime com regressão de olhar por landmarks e seleção por dwell em notebooks de entrada.',
-          'Especificação óptica de alvos em graus visuais (1,0°–1,5° a 500–700 mm) e paleta de baixa luminância para preservar a exposição da captura facial.',
-        ],
-      },
-      {
         role: 'Engenheiro de Software',
         organization: 'Soma Mais',
         location: 'Teresina, Brasil',
@@ -1163,7 +1033,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         summary:
           'Daemon local compatível com OpenAI e roteador híbrido nuvem/borda para máquinas de 4–8 GB de RAM. Inspeciona RAM livre, instruções AVX2/AVX-512 e GPU/iGPU para selecionar modelos GGUF seguros, limitar contexto e quantizar KV cache (Q8_0/Q4_0) sem swap, com RAG local em SQLite FTS5.',
         stack: 'Python · FastAPI · llama.cpp (GGUF / KV quantizado) · SQLite FTS5',
-        links: [{ label: 'GitHub', href: 'https://github.com/masteryogo', external: true }],
+        links: [{ label: 'GitHub', href: 'https://github.com/masteryogo/pocketllm', external: true }],
       },
     ],
   },
