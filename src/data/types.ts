@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'pt';
 
-export type DiagramId = 'rppg' | 'dermamnist' | 'aktis' | 'pocketllm';
+export type DiagramId = 'rppg' | 'dermamnist' | 'aktis';
 
 export interface ExternalLink {
   label: string;

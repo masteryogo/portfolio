@@ -131,111 +131,57 @@ export const CaseDiagram: React.FC<CaseDiagramProps> = ({ diagramId, locale }) =
     );
   }
 
-  if (diagramId === 'aktis') {
-    const caption = isPt
-      ? 'Figura — Acoplamento óptico-ergonômico no Aktis: distância nominal (500–700 mm), dimensionamento angular de alvos (1,0°–1,5°) e luminância reduzida de tela para preservar contraste periocular na webcam.'
-      : 'Figure — Coupled optical-ergonomic budget in Aktis: viewing envelope (500–700 mm), angular target subtense (1.0°–1.5°), and low-luminance screen surfaces preserving webcam periocular contrast.';
-
-    return (
-      <figure className="case-figure">
-        <div className="case-figure-canvas">
-          <svg viewBox="0 0 680 186" className="case-figure-svg" role="img" aria-label={caption}>
-            {/* Eye / Observer node */}
-            <circle cx="68" cy="94" r="22" fill="#EEF2F6" stroke="#141C24" strokeWidth="1.5" />
-            <circle cx="84" cy="94" r="6" fill="#0F766E" />
-            <text x="24" y="136" fill="#141C24" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              {isPt ? 'Olho (RGB s/ IV)' : 'Eye (RGB, no IR)'}
-            </text>
-
-            {/* Viewing cone 500-700mm */}
-            <polygon points="90,94 344,54 344,134" fill="rgba(29, 78, 216, 0.07)" stroke="#1D4ED8" strokeDasharray="4 3" />
-            <line x1="90" y1="94" x2="344" y2="94" stroke="#0F766E" strokeWidth="1.5" />
-
-            <text x="152" y="86" fill="#1D4ED8" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              {isPt ? 'θ = 1,0°–1,5°' : 'θ = 1.0°–1.5°'}
-            </text>
-            <text x="148" y="156" fill="#526277" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              d = 500–700 mm
-            </text>
-
-            {/* Low-luminance Display + Webcam plane */}
-            <rect x="344" y="32" width="22" height="124" rx="2" fill="#141C24" />
-            <circle cx="355" cy="24" r="4" fill="#0F766E" />
-            <rect x="346" y="76" width="18" height="36" fill="#0F766E" />
-            <text x="304" y="16" fill="#141C24" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              Webcam RGB
-            </text>
-
-            {/* Edge Pipeline boxes */}
-            <line x1="366" y1="94" x2="404" y2="94" stroke="#141C24" strokeWidth="1.4" />
-            <rect x="404" y="42" width="260" height="104" rx="2" fill="#EEF2F6" stroke="#CBD5E1" />
-            <text x="418" y="66" fill="#141C24" fontSize="12" fontWeight="600" fontFamily="IBM Plex Mono, monospace">
-              YOLOv8-nano → ONNX Runtime
-            </text>
-            <text x="418" y="90" fill="#334155" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              {isPt ? 'Landmarks + filtro temporal' : 'Landmarks + temporal filter'}
-            </text>
-            <text x="418" y="114" fill="#0F766E" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              {isPt ? 'Seleção dwell + TTS/texto' : 'Dwell gate + speech/text'}
-            </text>
-            <text x="418" y="136" fill="#526277" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-              {isPt ? 'Baixa luminância (sem glare)' : 'Low-luminance UI (no glare)'}
-            </text>
-          </svg>
-        </div>
-        <figcaption className="case-figure-caption">{caption}</figcaption>
-      </figure>
-    );
-  }
-
-  // pocketllm
+  // aktis
   const caption = isPt
-    ? 'Figura — Controle estático de admissão de memória do PocketLLM em um host de 8 GB de RAM: quantização de KV cache (Q8_0/Q4_0) e limite de contexto impedem a entrada em swap.'
-    : 'Figure — PocketLLM static memory admission control on an 8 GB RAM host: KV-cache quantization (Q8_0/Q4_0) and bounded context prevent OS pagefile thrashing.';
+    ? 'Figura — Acoplamento óptico-ergonômico no Aktis: distância nominal (500–700 mm), dimensionamento angular de alvos (1,0°–1,5°) e luminância reduzida de tela para preservar contraste periocular na webcam.'
+    : 'Figure — Coupled optical-ergonomic budget in Aktis: viewing envelope (500–700 mm), angular target subtense (1.0°–1.5°), and low-luminance screen surfaces preserving webcam periocular contrast.';
 
   return (
     <figure className="case-figure">
       <div className="case-figure-canvas">
-        <svg viewBox="0 0 680 156" className="case-figure-svg" role="img" aria-label={caption}>
-          <text x="12" y="24" fill="#141C24" fontSize="13" fontWeight="600" fontFamily="IBM Plex Sans, sans-serif">
-            {isPt
-              ? 'Orçamento em host de 8 GB RAM: execução ingênua vs. admissão PocketLLM'
-              : '8 GB RAM host budget: naive FP16 context vs. PocketLLM admission bound'}
+        <svg viewBox="0 0 680 186" className="case-figure-svg" role="img" aria-label={caption}>
+          {/* Eye / Observer node */}
+          <circle cx="68" cy="94" r="22" fill="#EEF2F6" stroke="#141C24" strokeWidth="1.5" />
+          <circle cx="84" cy="94" r="6" fill="#0F766E" />
+          <text x="24" y="136" fill="#141C24" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            {isPt ? 'Olho (RGB s/ IV)' : 'Eye (RGB, no IR)'}
           </text>
 
-          {/* 8 GB Physical Ceiling line */}
-          <line x1="532" y1="38" x2="532" y2="132" stroke="#B45309" strokeWidth="1.6" strokeDasharray="4 3" />
-          <text x="480" y="148" fill="#B45309" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-            {isPt ? 'Teto 8,0 GB RAM' : '8.0 GB RAM limit'}
+          {/* Viewing cone 500-700mm */}
+          <polygon points="90,94 344,54 344,134" fill="rgba(29, 78, 216, 0.07)" stroke="#1D4ED8" strokeDasharray="4 3" />
+          <line x1="90" y1="94" x2="344" y2="94" stroke="#0F766E" strokeWidth="1.5" />
+
+          <text x="152" y="86" fill="#1D4ED8" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            {isPt ? 'θ = 1,0°–1,5°' : 'θ = 1.0°–1.5°'}
+          </text>
+          <text x="148" y="156" fill="#526277" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            d = 500–700 mm
           </text>
 
-          {/* Naive bar overflowing into swap */}
-          <text x="12" y="66" fill="#334155" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-            {isPt ? 'Padrão (KV FP16)' : 'Default (FP16 KV)'}
-          </text>
-          <rect x="170" y="50" width="90" height="22" fill="#CBD5E1" />
-          <rect x="260" y="50" width="170" height="22" fill="#94A3B8" />
-          <rect x="430" y="50" width="180" height="22" fill="#B45309" opacity="0.85" />
-          <text x="618" y="65" fill="#B45309" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-            SWAP
+          {/* Low-luminance Display + Webcam plane */}
+          <rect x="344" y="32" width="22" height="124" rx="2" fill="#141C24" />
+          <circle cx="355" cy="24" r="4" fill="#0F766E" />
+          <rect x="346" y="76" width="18" height="36" fill="#0F766E" />
+          <text x="304" y="16" fill="#141C24" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            Webcam RGB
           </text>
 
-          {/* PocketLLM bounded bar */}
-          <text x="12" y="112" fill="#141C24" fontSize="12" fontWeight="600" fontFamily="IBM Plex Mono, monospace">
-            PocketLLM (Q4 KV)
+          {/* Edge Pipeline boxes */}
+          <line x1="366" y1="94" x2="404" y2="94" stroke="#141C24" strokeWidth="1.4" />
+          <rect x="404" y="42" width="260" height="104" rx="2" fill="#EEF2F6" stroke="#CBD5E1" />
+          <text x="418" y="66" fill="#141C24" fontSize="12" fontWeight="600" fontFamily="IBM Plex Mono, monospace">
+            YOLOv8-nano → ONNX Runtime
           </text>
-          <rect x="170" y="96" width="90" height="22" fill="#CBD5E1" />
-          <rect x="260" y="96" width="170" height="22" fill="#0F766E" />
-          <rect x="430" y="96" width="66" height="22" fill="#1D4ED8" />
-          <text x="542" y="112" fill="#0F766E" fontSize="12" fontFamily="IBM Plex Mono, monospace">
-            0 swap
+          <text x="418" y="90" fill="#334155" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            {isPt ? 'Landmarks + filtro temporal' : 'Landmarks + temporal filter'}
+          </text>
+          <text x="418" y="114" fill="#0F766E" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            {isPt ? 'Seleção dwell + TTS/texto' : 'Dwell gate + speech/text'}
+          </text>
+          <text x="418" y="136" fill="#526277" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+            {isPt ? 'Baixa luminância (sem glare)' : 'Low-luminance UI (no glare)'}
           </text>
         </svg>
-      </div>
-      <div className="case-figure-strip">
-        {isPt
-          ? '[SO ~2,1 GB] + [Pesos GGUF] + [KV Cache Q8_0/Q4_0 limitado + FlashAttn] ≤ RAM física'
-          : '[OS ~2.1 GB] + [GGUF Weights] + [Bounded Q8_0/Q4_0 KV + FlashAttn] ≤ Physical RAM'}
       </div>
       <figcaption className="case-figure-caption">{caption}</figcaption>
     </figure>

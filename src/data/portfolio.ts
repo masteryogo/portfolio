@@ -290,8 +290,8 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       {
         slug: 'aktis-gaze-communication',
         diagramId: 'aktis',
-        title: 'Aktis — Commodity-webcam gaze communication for ALS and stroke patients',
-        shortTitle: 'Aktis assistive gaze tracking',
+        title: 'Commodity-webcam gaze communication for ALS and stroke patients',
+        shortTitle: 'Assistive webcam gaze tracking',
         domain: 'Edge computer vision · Assistive optics & HCI',
         accessLabel: 'Founder & CV Engineer · Active R&D',
         period: '2025 – Present',
@@ -337,63 +337,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
               explanation:
                 'Sizing targets in degrees of visual subtense bounds false activations to the measured angular dispersion of webcam gaze regression.',
             },
-          },
-        ],
-      },
-      {
-        slug: 'pocketllm-constrained-inference',
-        diagramId: 'pocketllm',
-        title: 'PocketLLM — Anti-swap local LLM runtime and hybrid router for 4–8 GB RAM hosts',
-        shortTitle: 'PocketLLM anti-swap runtime',
-        domain: 'Inference systems · Memory-constrained edge',
-        accessLabel: 'Open source · Python, llama.cpp, Tauri v2',
-        period: '2026',
-        protocolSummary: 'SIMD/VRAM hardware profiler · Q8_0 / Q4_0 KV quantization',
-        headlineMetric: 'Zero-swap budget on 4–8 GB RAM · OpenAI-compatible',
-        summary:
-          'Local inference daemon and hybrid cloud/edge router that profiles host RAM, AVX2/AVX-512 capabilities, and GPU/iGPU headroom to select GGUF weights, bound context windows, and quantize KV caches before swap thrashing occurs.',
-        specs: [
-          { label: 'Target hardware', value: 'Consumer PCs (4–8 GB RAM+)' },
-          { label: 'Runtime core', value: 'FastAPI + native llama-server', mono: true },
-          { label: 'Backends', value: 'CPU (AVX2/512), Vulkan, CUDA, Metal' },
-          { label: 'Memory control', value: 'KV cache Q8_0/Q4_0 + ctx cap', mono: true },
-          { label: 'Local RAG', value: 'SQLite FTS5 (BM25) · zero PyTorch' },
-          { label: 'Clients', value: 'Typer/Rich TUI + Tauri v2 / React' },
-        ],
-        links: [
-          {
-            label: 'GitHub repository',
-            href: 'https://github.com/masteryogo',
-            external: true,
-          },
-        ],
-        sections: [
-          {
-            heading: 'Why naive local LLM launchers fail on 4–8 GB machines',
-            paragraphs: [
-              'Most local LLM wrappers let users pull a 7B Q4 model onto an 8 GB Windows laptop with default 8k–32k context windows and FP16 KV caches. As soon as conversation history grows, resident memory crosses physical RAM headroom, triggering OS pagefile thrashing and collapsing generation throughput by an order of magnitude.',
-              'PocketLLM removes Docker virtualization overhead and treats memory budgeting as a static admission-control problem prior to process spawn.',
-            ],
-          },
-          {
-            heading: 'Hardware-aware admission control and KV quantization',
-            paragraphs: [
-              'The hardware inspector probes available physical RAM, CPU instruction sets (AVX2, AVX-512), and discrete or integrated GPU backends (Vulkan, CUDA, Metal). From a curated GGUF catalog (1B to 32B+), it selects the largest model guaranteed to fit in resident memory alongside OS overhead, locks maximum context length, and enables Flash Attention with Q8_0 or Q4_0 KV-cache quantization.',
-              'For local retrieval-augmented generation without loading a second heavy Python ML stack, document indexing runs on SQLite FTS5 (diacritic-aware BM25) paired with optional embeddings served by the same native llama-server process.',
-            ],
-            equation: {
-              label: 'Resident memory admission bound',
-              latex: 'M_{\\text{weights}} + 2 L \\cdot n_{\\text{ctx}} \\cdot d_{\\text{kv}} \\cdot b_{\\text{kv}} + M_{\\text{compute}} \\le M_{\\text{avail}} - M_{\\text{OS}}',
-              explanation:
-                'Bounding context length n_ctx and KV bytes-per-element b_kv (Q8_0 / Q4_0) prevents runtime swap cliff as multi-turn sessions fill context.',
-            },
-          },
-          {
-            heading: 'Deterministic hybrid routing and provenance telemetry',
-            paragraphs: [
-              'Behind an OpenAI-compatible /v1 endpoint, the router supports strict offline execution (local), free-tier cloud rotation across Groq, Gemini, and OpenRouter with automatic HTTP 429 backoff, and transparent fallback to the local GGUF engine.',
-              'Every response emits explicit X-PocketLLM-* provenance headers and context-saturation warnings (70% amber, 90% critical in the streaming terminal UI) before sliding-window truncation silently drops early instructions.',
-            ],
           },
         ],
       },
@@ -577,11 +520,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           'Git & Linux',
         ],
       },
-      {
-        domain: 'Interfaces & developer tooling',
-        focus: 'Technical tools, desktop shells, and agentic MCP workflows.',
-        tools: ['TypeScript', 'React', 'Tauri v2', 'Electron', 'Go (MCP & TUI)', 'LangGraph'],
-      },
     ],
     experience: [
       {
@@ -638,14 +576,11 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
     ],
     openSource: [
       {
-        name: 'ideatree (@masteryogo/ideatree)',
+        name: 'PocketLLM',
         summary:
-          'Tree-based structured ideation engine written in Go combining an MCP server for coding agents with a live Watch-mode TUI over a single .ideas/tree.json graph and one-command SPEC.md compilation.',
-        stack: 'Go · Model Context Protocol (MCP) · Terminal UI · npm cross-platform binaries',
-        links: [
-          { label: 'GitHub', href: 'https://github.com/masteryogo/ideatree', external: true },
-          { label: 'npm package', href: 'https://www.npmjs.com/package/@masteryogo/ideatree', external: true },
-        ],
+          'Local OpenAI-compatible inference daemon and hybrid cloud/edge router for 4–8 GB RAM hosts. Profiles physical RAM, AVX2/AVX-512, and GPU/iGPU headroom to select safe GGUF weights, bound context windows, and quantize KV caches (Q8_0/Q4_0) before swap occurs, with PyTorch-free SQLite FTS5 RAG.',
+        stack: 'Python · FastAPI · llama.cpp (GGUF / KV quantization) · SQLite FTS5',
+        links: [{ label: 'GitHub', href: 'https://github.com/masteryogo', external: true }],
       },
     ],
   },
@@ -938,8 +873,8 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       {
         slug: 'aktis-gaze-communication',
         diagramId: 'aktis',
-        title: 'Aktis — Comunicação controlada pelo olhar em webcam comum para pacientes com ELA e AVC',
-        shortTitle: 'Aktis rastreio ocular assistivo',
+        title: 'Comunicação controlada pelo olhar em webcam comum para pacientes com ELA e AVC',
+        shortTitle: 'Rastreio ocular assistivo em webcam',
         domain: 'Visão em borda (Edge CV) · Óptica assistiva & IHC',
         accessLabel: 'Fundador & Eng. de Visão · P&D ativo',
         period: '2025 – Presente',
@@ -985,63 +920,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
               explanation:
                 'Especificar alvos em graus visuais amarra a ergonomia de seleção diretamente ao erro angular medido da webcam.',
             },
-          },
-        ],
-      },
-      {
-        slug: 'pocketllm-constrained-inference',
-        diagramId: 'pocketllm',
-        title: 'PocketLLM — Runtime local anti-swap e roteador híbrido para máquinas de 4–8 GB de RAM',
-        shortTitle: 'PocketLLM runtime anti-swap',
-        domain: 'Sistemas de inferência · Borda restrita em memória',
-        accessLabel: 'Open source · Python, llama.cpp, Tauri v2',
-        period: '2026',
-        protocolSummary: 'Profiler SIMD/VRAM · Quantização de KV cache Q8_0 / Q4_0',
-        headlineMetric: 'Orçamento zero-swap em 4–8 GB RAM · OpenAI-compatible',
-        summary:
-          'Daemon local de inferência e roteador híbrido nuvem/borda que inspeciona RAM livre, instruções AVX2/AVX-512 e GPU/iGPU para escolher modelos GGUF seguros, limitar janela de contexto e quantizar KV cache antes de ocorrer paginação em disco.',
-        specs: [
-          { label: 'Hardware-alvo', value: 'PCs modestos (4–8 GB RAM+)' },
-          { label: 'Núcleo de execução', value: 'FastAPI + llama-server nativo', mono: true },
-          { label: 'Aceleração', value: 'CPU (AVX2/512), Vulkan, CUDA, Metal' },
-          { label: 'Controle de memória', value: 'KV cache Q8_0/Q4_0 + trava de ctx', mono: true },
-          { label: 'RAG local', value: 'SQLite FTS5 (BM25) · zero PyTorch' },
-          { label: 'Clientes', value: 'TUI Typer/Rich + Desktop Tauri v2' },
-        ],
-        links: [
-          {
-            label: 'Perfil GitHub',
-            href: 'https://github.com/masteryogo',
-            external: true,
-          },
-        ],
-        sections: [
-          {
-            heading: 'Por que empacotadores comuns de LLM travam máquinas de 4–8 GB',
-            paragraphs: [
-              'Ferramentas locais costumam permitir carregar um modelo 7B Q4 em notebooks de 8 GB com contexto padrão de 8k–32k e KV cache em FP16. Assim que a conversa cresce, a memória residente ultrapassa a RAM física livre, acionando swap em disco e derrubando a geração em mais de uma ordem de grandeza.',
-              'O PocketLLM elimina a sobrecarga de Docker e trata alocação de memória como controle estático de admissão antes de subir o processo nativo.',
-            ],
-          },
-          {
-            heading: 'Controle de admissão sensível ao hardware e quantização de KV cache',
-            paragraphs: [
-              'O inspetor de hardware mede RAM livre real, extensões vetoriais de CPU (AVX2, AVX-512) e GPUs dedicadas ou integradas (Vulkan, CUDA, Metal). A partir de um catálogo curado de pesos GGUF (1B a 32B+), seleciona o maior modelo seguro sem swap, trava o ctx_size e ativa Flash Attention com KV cache quantizado em Q8_0 ou Q4_0.',
-              'Para oferecer RAG local sem carregar PyTorch na memória, a indexação textual usa SQLite FTS5 (BM25 com tratamento de acentuação) combinada a embeddings opcionais servidos pelo próprio binário do llama-server.',
-            ],
-            equation: {
-              label: 'Restrição de admissão em memória física residente',
-              latex: 'M_{\\text{pesos}} + 2 L \\cdot n_{\\text{ctx}} \\cdot d_{\\text{kv}} \\cdot b_{\\text{kv}} + M_{\\text{compute}} \\le M_{\\text{disp}} - M_{\\text{SO}}',
-              explanation:
-                'Travar n_ctx e os bytes por elemento do cache b_kv (Q8_0 / Q4_0) impede o colapso por paginação conforme os turnos acumulam contexto.',
-            },
-          },
-          {
-            heading: 'Roteamento híbrido determinístico e telemetria de proveniência',
-            paragraphs: [
-              'Sob uma API compatível com OpenAI (/v1), o roteador opera em modo estritamente offline (local), rotação entre provedores gratuitos (Groq, Gemini, OpenRouter) em caso de erro 429 e fallback transparente para o motor local.',
-              'Toda resposta explicita qual motor respondeu via headers X-PocketLLM-* e sinaliza saturação da janela de contexto no terminal (alerta em 70% e 90%) antes que o início da conversa seja truncado silenciosamente.',
-            ],
           },
         ],
       },
@@ -1225,11 +1103,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           'Git & Linux',
         ],
       },
-      {
-        domain: 'Interfaces & ferramental de engenharia',
-        focus: 'Aplicações desktop leves, ferramentas de terminal e fluxos MCP.',
-        tools: ['TypeScript', 'React', 'Tauri v2', 'Electron', 'Go (MCP & TUI)', 'LangGraph'],
-      },
     ],
     experience: [
       {
@@ -1286,14 +1159,11 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
     ],
     openSource: [
       {
-        name: 'ideatree (@masteryogo/ideatree)',
+        name: 'PocketLLM',
         summary:
-          'Motor de ideação estruturada em árvore escrito em Go, unindo servidor MCP para agentes de código e TUI em modo Watch sobre um único grafo .ideas/tree.json com compilação direta para SPEC.md.',
-        stack: 'Go · Model Context Protocol (MCP) · Terminal UI · Binários nativos via npm',
-        links: [
-          { label: 'GitHub', href: 'https://github.com/masteryogo/ideatree', external: true },
-          { label: 'Pacote npm', href: 'https://www.npmjs.com/package/@masteryogo/ideatree', external: true },
-        ],
+          'Daemon local compatível com OpenAI e roteador híbrido nuvem/borda para máquinas de 4–8 GB de RAM. Inspeciona RAM livre, instruções AVX2/AVX-512 e GPU/iGPU para selecionar modelos GGUF seguros, limitar contexto e quantizar KV cache (Q8_0/Q4_0) sem swap, com RAG local em SQLite FTS5.',
+        stack: 'Python · FastAPI · llama.cpp (GGUF / KV quantizado) · SQLite FTS5',
+        links: [{ label: 'GitHub', href: 'https://github.com/masteryogo', external: true }],
       },
     ],
   },

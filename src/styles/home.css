@@ -379,10 +379,10 @@
   color: var(--ink-secondary);
 }
 
-/* Ecosystem 2x2 Matrix */
+/* Ecosystem 3-Column Matrix */
 .ecosystem-matrix {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   background-color: var(--surface-plate);
   border: 1px solid var(--rule-primary);
   border-radius: var(--radius-plate);
@@ -391,18 +391,13 @@
 .ecosystem-cell {
   padding: var(--space-6);
   border-right: 1px solid var(--rule-subtle);
-  border-bottom: 1px solid var(--rule-subtle);
 }
 
-.ecosystem-cell:nth-child(2n) {
+.ecosystem-cell:nth-child(3n) {
   border-right: none;
 }
 
-.ecosystem-cell:nth-last-child(-n + 2) {
-  border-bottom: none;
-}
-
-@media (max-width: 740px) {
+@media (max-width: 860px) {
   .ecosystem-matrix {
     grid-template-columns: 1fr;
   }

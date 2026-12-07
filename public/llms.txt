@@ -12,8 +12,7 @@
 
 - [Clinical rPPG on Streaming Video (/cases/rppg-clinical-video-pipeline)](/cases/rppg-clinical-video-pipeline): Remote photoplethysmography at MedSafe (NDA). Reimplemented DeepPhys (ECCV 2018) from scratch in PyTorch alongside Green, CHROM, and POS across 98 subjects and 56-subject versioned LOSO stress splits. Audited irregular contact-oximeter timestamps and fractional container FPS (35.138 fps vs. integer 35, removing ~0.71 s drift per 180 s), cutting UBFC-rPPG MAE from 3.76 to 1.77 ± 1.86 bpm (88% within 3 bpm, Bland-Altman LoA [-7.8, +5.7] bpm). Shipped to GCP Cloud Run (FastAPI) with explicit out-of-envelope refusal.
 - [Dermoscopic Lesion Classification under 58.7x Imbalance (/cases/dermamnist-imbalance-study)](/cases/dermamnist-imbalance-study): Open MIT research on DermaMNIST 64x64 (n = 2,005 frozen test, 1,000x bootstrap 95% CI). Exposed the global accuracy trap where standard ResNet-18 achieves 81.25% accuracy while missing 59.64% of melanomas (105/223 misclassified as benign nevi). Smoothed class weighting + hue-preserving augmentation (`hue=0`) raised Balanced Accuracy to 0.6850 [0.644, 0.727], Macro AUC to 0.9480, and Melanoma Recall to 75.78% (-87.6% critical mel->nv false negatives) at 6.06 ms/img on CPU.
-- [Aktis — Assistive Gaze Communication (/cases/aktis-gaze-communication)](/cases/aktis-gaze-communication): Real-time eye tracking on commodity RGB webcams (zero infrared hardware) for ALS and stroke patients. YOLOv8-nano exported to ONNX Runtime for CPU edge laptops, paired with temporal smoothing, dwell selection, low-luminance UI radiometry, and 1.0°-1.5° angular target sizing at 500-700 mm.
-- [PocketLLM — Anti-Swap Local Inference Runtime (/cases/pocketllm-constrained-inference)](/cases/pocketllm-constrained-inference): Hardware-aware local GGUF daemon (llama.cpp + FastAPI) and hybrid router for 4-8 GB RAM PCs. Profiles SIMD (AVX2/AVX-512) and RAM/VRAM to bound context windows and quantize KV cache (Q8_0/Q4_0 + Flash Attention), with SQLite FTS5 BM25 local RAG (zero PyTorch), Rich TUI, and Tauri v2 desktop client.
+- [Commodity-Webcam Gaze Communication for ALS and Stroke Patients (/cases/aktis-gaze-communication)](/cases/aktis-gaze-communication): Real-time eye tracking on commodity RGB webcams (zero infrared hardware) for ALS and stroke patients. YOLOv8-nano exported to ONNX Runtime for CPU edge laptops, paired with temporal smoothing, dwell selection, low-luminance UI radiometry, and 1.0°-1.5° angular target sizing at 500-700 mm.
 
 ## Publications & Technical Notes
 
@@ -21,6 +20,6 @@
 - [Technical Note: Fractional Frame Rates (35.138 fps) and Silent Label Drift (/notes/video-timing-and-label-drift)](/notes/video-timing-and-label-drift): Field metrology lessons from physiological video synchronization.
 - [Technical Note: Reporting Statistical Ties on Leave-One-Subject-Out Splits (/notes/when-classical-matches-deep)](/notes/when-classical-matches-deep): Why reporting inseparability (+0.8 bpm delta on 56-subject stress LOSO) strengthens production ML engineering.
 
-## Open-Source Developer Tooling
+## Open-Source Tooling
 
-- [ideatree (@masteryogo/ideatree)](https://github.com/masteryogo/ideatree): Go MCP server + Watch-mode terminal UI for structured tree ideation across coding agents, distributed with native binaries on npm (`https://www.npmjs.com/package/@masteryogo/ideatree`).
+- [PocketLLM](https://github.com/masteryogo): Hardware-aware local GGUF inference daemon (llama.cpp + FastAPI) and hybrid router for 4-8 GB RAM hosts. Profiles SIMD (AVX2/AVX-512) and RAM/VRAM to bound context windows and quantize KV cache (Q8_0/Q4_0 + Flash Attention), with PyTorch-free SQLite FTS5 BM25 local RAG.
