@@ -21,4 +21,4 @@
 
 ## Open-Source Tooling
 
-- [PocketLLM](https://github.com/masteryogo/pocketllm): Hardware-aware local GGUF inference daemon (llama.cpp + FastAPI) and hybrid router for 4-8 GB RAM PCs. Profiles SIMD (AVX2/AVX-512) and RAM/VRAM to bound context windows and quantize KV cache (Q8_0/Q4_0 + Flash Attention), with SQLite FTS5 BM25 local RAG (zero PyTorch).
+- [Tico](https://github.com/masteryogo/tico-llm): Hardware-aware local GGUF inference daemon (llama.cpp + FastAPI) and hybrid router for 4-8 GB RAM PCs. Profiles SIMD (AVX2/AVX-512) and RAM/VRAM to bound context windows and quantize KV cache (Q8_0/Q4_0 + Flash Attention), with SQLite FTS5 BM25 local RAG (zero PyTorch). Single install with autostart at boot; CLI, desktop shell and model answers are fully bilingual (EN / pt-BR).
