@@ -513,7 +513,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       {
         name: 'Tico',
         summary:
-          'Local OpenAI-compatible inference daemon and hybrid cloud/edge router for 4–8 GB RAM hosts. Profiles physical RAM, AVX2/AVX-512, and GPU/iGPU headroom to select safe GGUF weights, bound context windows, and quantize KV caches (Q8_0/Q4_0) before swap occurs, with PyTorch-free SQLite FTS5 RAG. Installs once and starts with the machine; CLI, desktop shell and model answers are fully bilingual (EN / pt-BR).',
+          'Local OpenAI-compatible inference daemon and hybrid cloud/edge router for 4–8 GB RAM hosts. Profiles physical RAM, AVX2/AVX-512, and GPU/iGPU headroom to select safe GGUF weights, bound context windows, and quantize KV caches (Q8_0/Q4_0) before swap occurs, with PyTorch-free SQLite FTS5 RAG. Installs with `pipx install tico-llm` and starts with the machine; CLI, desktop shell and model answers are fully bilingual (EN / pt-BR).',
         stack: 'Python · FastAPI · llama.cpp (GGUF / KV quantization) · SQLite FTS5 · Tauri',
         links: [{ label: 'GitHub', href: 'https://github.com/masteryogo/tico-llm', external: true }],
       },
@@ -1031,7 +1031,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       {
         name: 'Tico',
         summary:
-          'Daemon local compatível com OpenAI e roteador híbrido nuvem/borda para máquinas de 4–8 GB de RAM. Inspeciona RAM livre, instruções AVX2/AVX-512 e GPU/iGPU para selecionar modelos GGUF seguros, limitar contexto e quantizar KV cache (Q8_0/Q4_0) sem swap, com RAG local em SQLite FTS5. Instalação única com início automático no boot; CLI, aplicativo e respostas do modelo são bilíngues (EN / pt-BR).',
+          'Daemon local compatível com OpenAI e roteador híbrido nuvem/borda para máquinas de 4–8 GB de RAM. Inspeciona RAM livre, instruções AVX2/AVX-512 e GPU/iGPU para selecionar modelos GGUF seguros, limitar contexto e quantizar KV cache (Q8_0/Q4_0) sem swap, com RAG local em SQLite FTS5. Instalação única com `pipx install tico-llm` e início automático no boot; CLI, aplicativo e respostas do modelo são bilíngues (EN / pt-BR).',
         stack: 'Python · FastAPI · llama.cpp (GGUF / KV quantizado) · SQLite FTS5 · Tauri',
         links: [{ label: 'GitHub', href: 'https://github.com/masteryogo/tico-llm', external: true }],
       },
